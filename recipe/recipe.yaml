@@ -16,7 +16,9 @@ build:
   number: 0
   skip: win
   script:
-    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem -- --use-system-libraries --with-xml2-include=$PREFIX/include/libxml2 --with-xml2-lib=$PREFIX/lib --with-xslt-dir=$PREFIX --with-exslt-dir=$PREFIX || { find $PREFIX/share/rubygems -name mkmf.log -exec head -c 9000 {} +; exit 1; }
+    - if: osx
+      then: export RUBYOPT="-r$RECIPE_DIR/no_libpathenv.rb"
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem -- --use-system-libraries --with-xml2-include=$PREFIX/include/libxml2 --with-xml2-lib=$PREFIX/lib --with-xslt-dir=$PREFIX --with-exslt-dir=$PREFIX
     - gem unpack ${{ name }}-${{ version }}.gem
     # Drop build leftovers, which contain build paths
     - rm -r $PREFIX/share/rubygems/gems/${{ name }}-${{ version }}/ext/nokogiri/ports $PREFIX/share/rubygems/gems/${{ name }}-${{ version }}/ext/nokogiri/Makefile

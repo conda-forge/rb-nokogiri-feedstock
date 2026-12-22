@@ -19,6 +19,7 @@ build:
     - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem -- --use-system-libraries --with-xml2-include=$PREFIX/include/libxml2 --with-xml2-lib=$PREFIX/lib --with-xslt-dir=$PREFIX --with-exslt-dir=$PREFIX
     - gem unpack ${{ name }}-${{ version }}.gem
     # Drop build leftovers, which contain build paths
+    - rm -r $PREFIX/share/rubygems/gems/${{ name }}-${{ version }}/ext/nokogiri/ports $PREFIX/share/rubygems/gems/${{ name }}-${{ version }}/ext/nokogiri/Makefile
     - find $PREFIX/share/rubygems/extensions -name mkmf.log -delete -o -name gem_make.out -delete
 
 requirements:

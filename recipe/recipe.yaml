@@ -1,0 +1,67 @@
+schema_version: 1
+
+context:
+  name: nokogiri
+  version: "1.19.7"
+
+package:
+  name: rb-nokogiri
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: abe94507c54cb18f872777b16bdca4aad32b1abdc4c52fe843f1c80fbdf992b8
+
+build:
+  number: 0
+  skip: win
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem -- --use-system-libraries --with-xml2-include=$PREFIX/include/libxml2 --with-xml2-lib=$PREFIX/lib --with-xslt-dir=$PREFIX --with-exslt-dir=$PREFIX
+    - gem unpack ${{ name }}-${{ version }}.gem
+    # Drop build leftovers, which contain build paths
+    - find $PREFIX/share/rubygems/extensions -name mkmf.log -delete -o -name gem_make.out -delete
+
+requirements:
+  build:
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - make
+    - pkgconf
+  host:
+    - ruby ${{ ruby }}.*
+    - rb-mini_portile2 >=2.8.2,<2.9
+    - libxml2-devel
+    - libxslt
+    - zlib
+  run:
+    - ruby
+    # racc, the other runtime dependency, is bundled with Ruby
+    - rb-mini_portile2 >=2.8.2,<2.9
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/nokogiri.rb
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/nokogiri/nokogiri.*
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - files:
+      recipe:
+        - test_nokogiri.rb
+    script:
+      - ruby test_nokogiri.rb
+      - nokogiri --version
+
+about:
+  homepage: https://nokogiri.org
+  license: MIT
+  license_file:
+    - ${{ name }}-${{ version }}/LICENSE.md
+    - ${{ name }}-${{ version }}/LICENSE-DEPENDENCIES.md
+  summary: HTML, XML, SAX and Reader parsers with XPath and CSS selector support for Ruby
+  documentation: https://nokogiri.org
+  repository: https://github.com/sparklemotion/nokogiri
+
+extra:
+  recipe-maintainers:
+    - conda-forge/ruby
+    - sodre

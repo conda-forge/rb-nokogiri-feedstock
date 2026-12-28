@@ -58,27 +58,6 @@ Current build status
                   <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/rb-nokogiri-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_ruby4.0" alt="variant">
                 </a>
               </td>
-            </tr><tr>
-              <td>osx_arm64_ruby3.3</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=7645&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/rb-nokogiri-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_ruby3.3" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_ruby3.4</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=7645&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/rb-nokogiri-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_ruby3.4" alt="variant">
-                </a>
-              </td>
-            </tr><tr>
-              <td>osx_arm64_ruby4.0</td>
-              <td>
-                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=7645&branchName=main">
-                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/rb-nokogiri-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_ruby4.0" alt="variant">
-                </a>
-              </td>
             </tr>
           </tbody>
         </table>
